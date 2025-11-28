@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Scheduler</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:20px auto;padding:0 16px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    .card{border:1px solid #ddd;padding:12px;margin:12px 0;border-radius:6px}
+    label{display:block;margin:6px 0}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Scheduler (demo)</h1>
+    <div id="status">--</div>
+  </header>
+
+  <div class="card">
+    <h2>Companies</h2>
+    <select id="companies"></select>
+    <button id="reloadCompanies">Reload</button>
+  </div>
+
+  <div class="card">
+    <h2>Services</h2>
+    <select id="services"></select>
+    <button id="reloadServices">Reload</button>
+  </div>
+
+  <div class="card">
+    <h2>Book Appointment</h2>
+    <label>Service: <span id="selectedService"></span></label>
+    <label>Start (ISO): <input id="startTime" type="datetime-local"></label>
+    <label>Name: <input id="customerName" type="text"></label>
+    <label>Phone: <input id="customerPhone" type="text"></label>
+    <button id="book">Book</button>
+    <div id="result"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
