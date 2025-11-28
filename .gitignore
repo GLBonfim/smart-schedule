@@ -1,33 +1,51 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# ===================
+# Gitignore para projeto Java + Maven + Spring Boot
+# ===================
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Pastas de build
+/target/
+build/
+out/
+*.log
 
-### IntelliJ IDEA ###
+# Configurações do IDE
+## IntelliJ IDEA
 .idea
 *.iws
 *.iml
 *.ipr
 
-### NetBeans ###
+## Eclipse / STS
+.classpath
+.project
+.settings
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+## NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
-/nbdist/
 /.nb-gradle/
-build/
+
+## VS Code
+.vscode/
+
+# Arquivos sensíveis
+application.properties
+application.yml
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Exceções (não ignorar src/main/target ou src/test/target)
+!**/src/main/**/target/
+!**/src/test/**/target/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# Outros
+.DS_Store
+

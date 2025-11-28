@@ -36,6 +36,15 @@ Um **sistema de agendamento** desenvolvido em **Java 21** utilizando **Spring Bo
 
 ---
 
+## Configuração do Projeto
+
+Antes de rodar, crie um arquivo `application.properties` baseado no `application-example.properties`:
+
+```bash
+
+cp application-example.properties application.properties
+```
+
 ## Como Rodar o Projeto
 
 1. Clone este repositório:
@@ -55,6 +64,18 @@ Um **sistema de agendamento** desenvolvido em **Java 21** utilizando **Spring Bo
    ```
    GET http://localhost:8080/agendamentos
    ```
+   ---
+
+ 5. (Opcional) Preparar para outros bancos**
+
+Se no futuro você migrar para MySQL, PostgreSQL, etc., basta alterar `application.properties` localmente:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/smartdb
+spring.datasource.username=meu_usuario
+spring.datasource.password=minha_senha
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+```
 
 ---
 
