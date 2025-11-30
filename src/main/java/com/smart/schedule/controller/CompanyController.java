@@ -1,7 +1,7 @@
 package com.smart.schedule.controller;
 
 import com.smart.schedule.model.Company;
-import com.smart.schedule.repository.CompanyRepository;
+import com.smart.schedule.service.CompanyService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,41 +10,39 @@ import java.util.List;
 @RequestMapping("/companies")
 public class CompanyController {
 
-    private final CompanyRepository companyRepo;
+    private final CompanyService companyService;
 
-    public CompanyController(CompanyRepository companyRepo) {
-        this.companyRepo = companyRepo;
+    public CompanyController(CompanyService companyService) {
+        this.companyService = companyService;
     }
 
+    // Criar empresa
     @PostMapping
     public Company create(@RequestBody Company company) {
-        return companyRepo.save(company);
+        return companyService.create(company);
     }
 
+    // Listar todas as empresas
     @GetMapping
     public List<Company> list() {
-        return companyRepo.findAll();
+        return companyService.listAll();
     }
 
+    // Buscar empresa por ID
     @GetMapping("/{id}")
-    public Company get(@PathVariable Long id) {
-        return companyRepo.findById(id).orElse(null);
+    public Company find(@PathVariable Long id) {
+        return companyService.findById(id);
     }
 
+    // Atualizar empresa
     @PutMapping("/{id}")
     public Company update(@PathVariable Long id, @RequestBody Company data) {
-        return companyRepo.findById(id)
-                .map(c -> {
-                    c.setName(data.getName());
-                    c.setEmail(data.getEmail());
-                    c.setWorkingHours(data.getWorkingHours());
-                    return companyRepo.save(c);
-                })
-                .orElse(null);
+        return companyService.update(id, data);
     }
 
+    // Deletar empresa
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
-        companyRepo.deleteById(id);
+        companyService.delete(id);
     }
 }

@@ -4,40 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Smart Scheduler</title>
-  <style>
-    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:20px auto;padding:0 16px}
-    header{display:flex;justify-content:space-between;align-items:center}
-    .card{border:1px solid #ddd;padding:12px;margin:12px 0;border-radius:6px}
-    label{display:block;margin:6px 0}
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Smart Scheduler (demo)</h1>
-    <div id="status">--</div>
+  <header class="topbar">
+    <div class="brand">Smart Scheduler</div>
+    <div id="status" class="status">iniciando...</div>
   </header>
 
-  <div class="card">
-    <h2>Companies</h2>
-    <select id="companies"></select>
-    <button id="reloadCompanies">Reload</button>
+  <!-- Role selector: Owner (dono) or Client (cliente) -->
+  <div class="container" style="margin-bottom:10px;">
+    <label style="display:inline-block;margin-right:8px">Entrar como:</label>
+    <select id="roleSelect" style="padding:6px;border-radius:6px;border:1px solid #e6e9ef">
+      <option value="owner">Dono / Funcionário</option>
+      <option value="client">Cliente</option>
+    </select>
+    <span style="margin-left:12px;color:var(--muted);font-size:13px">(Escolha 'Cliente' para ver apenas fluxo de agendamento)</span>
   </div>
 
-  <div class="card">
-    <h2>Services</h2>
-    <select id="services"></select>
-    <button id="reloadServices">Reload</button>
-  </div>
+  <main class="container">
+    <section class="panel">
+      <h2>Empresas</h2>
+      <div class="row">
+        <select id="companies" class="select"></select>
+        <button id="reloadCompanies" class="btn">Recarregar</button>
+      </div>
 
-  <div class="card">
-    <h2>Book Appointment</h2>
-    <label>Service: <span id="selectedService"></span></label>
-    <label>Start (ISO): <input id="startTime" type="datetime-local"></label>
-    <label>Name: <input id="customerName" type="text"></label>
-    <label>Phone: <input id="customerPhone" type="text"></label>
-    <button id="book">Book</button>
-    <div id="result"></div>
-  </div>
+      <details class="panel-small">
+        <summary>Criar nova empresa</summary>
+        <label>Nome: <input id="newCompanyName" type="text" placeholder="Ex: Minha Loja"></label>
+        <label>Email: <input id="newCompanyEmail" type="email" placeholder="contato@ex.com"></label>
+        <!-- Troca do input livre por seletores de horário -->
+        <div class="time-row">
+          <label>Horário de abertura: <input id="newCompanyOpen" type="time" value="09:00"></label>
+          <label>Horário de fechamento: <input id="newCompanyClose" type="time" value="18:00"></label>
+        </div>
+        <div class="form-actions"><button id="createCompany" class="btn btn-primary">Criar empresa</button></div>
+        <div id="companyResult" class="muted"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Serviços</h2>
+      <div class="row">
+        <select id="services" class="select"></select>
+        <button id="reloadServices" class="btn">Recarregar</button>
+      </div>
+      <div id="serviceInfo" class="muted"></div>
+
+      <details class="panel-small">
+        <summary>Criar novo serviço</summary>
+        <label>Nome: <input id="newServiceName" type="text" placeholder="Corte"></label>
+        <label>Duração (min): <input id="newServiceDuration" type="number" min="1" value="30"></label>
+        <div class="form-actions"><button id="createService" class="btn btn-primary">Criar serviço</button></div>
+        <div id="serviceResult" class="muted"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Agendamentos</h2>
+      <div class="subrow">
+        <button id="loadAppointments" class="btn">Carregar agendamentos do serviço</button>
+        <button id="loadCompanyAppointments" class="btn btn-ghost">Carregar por empresa</button>
+        <div style="flex:1"></div>
+        <div class="filter">
+          <label>De: <input id="filterFrom" type="date"></label>
+          <label>Até: <input id="filterTo" type="date"></label>
+          <button id="applyFilter" class="btn btn-ghost">Aplicar</button>
+        </div>
+      </div>
+      <div id="loader" class="loader" hidden></div>
+      <ul id="appointmentsList" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Agendar</h2>
+      <div class="form">
+        <label>Serviço selecionado: <strong id="selectedService">-</strong></label>
+        <label>Data e hora local: <input id="startTime" type="datetime-local"></label>
+        <label>Nome: <input id="customerName" type="text" placeholder="Nome do cliente"></label>
+        <label>Telefone: <input id="customerPhone" type="text" placeholder="(11) 9xxxx-xxxx"></label>
+        <div class="form-actions">
+          <button id="book" class="btn btn-primary">Agendar</button>
+          <button id="clearForm" class="btn btn-ghost">Limpar</button>
+        </div>
+        <div id="result" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Pronto para frontend • API endpoints: /companies /services /appointments</footer>
 
   <script src="app.js"></script>
 </body>

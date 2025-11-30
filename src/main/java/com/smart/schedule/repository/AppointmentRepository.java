@@ -8,15 +8,16 @@ import java.util.List;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
-    List<Appointment> findByServiceCompanyIdAndDateTimeBetween(
-            Long companyId,
+    List<Appointment> findByServiceIdAndDateTimeBetween(
+            Long serviceId,
             LocalDateTime start,
             LocalDateTime end
     );
 
+
     List<Appointment> findByServiceId(Long serviceId);
-    List<Appointment> findByServiceIdAndDateTime(
-            Long serviceId,
-            LocalDateTime dateTime
-    );
+    List<Appointment> findByServiceIdAndDateTime(Long serviceId, LocalDateTime dateTime);
+
+    //Métod derivado para buscar appointments pela company do service
+    List<Appointment> findByServiceCompanyId(Long companyId);
 }
